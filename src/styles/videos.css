@@ -12,7 +12,7 @@
   margin: 0 0 1rem;
   color: var(--brand-blue);
   font-size: 0.76rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -51,7 +51,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(3rem, 7vw, 5.7rem);
-  font-weight: 900;
+  font-weight: 700;
   line-height: 0.94;
   letter-spacing: -0.055em;
 }
@@ -76,7 +76,7 @@
   background: rgba(26, 111, 212, 0.18);
   color: white;
   font-size: 0.8rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .videos-hero__facts {
@@ -237,7 +237,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(1.65rem, 2.8vw, 2.55rem);
-  font-weight: 850;
+  font-weight: 700;
   line-height: 1.03;
   letter-spacing: -0.04em;
 }
@@ -278,7 +278,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 3.5rem);
-  font-weight: 850;
+  font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.045em;
 }
@@ -323,7 +323,7 @@
 .videos-card__copy > span {
   color: var(--brand-blue);
   font-size: 0.68rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
 }
@@ -363,7 +363,7 @@
   background: transparent;
   color: var(--brand-blue);
   font-size: 0.82rem;
-  font-weight: 800;
+  font-weight: 700;
   transition:
     color 180ms var(--ease-out),
     background-color 180ms var(--ease-out);
@@ -407,7 +407,7 @@
 
 .videos-empty [data-videos-empty-title] {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .videos-empty [data-videos-empty-description] {
@@ -419,7 +419,7 @@
 .videos-empty a {
   color: var(--brand-blue);
   font-size: 0.84rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .videos-gallery-link {
@@ -448,7 +448,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .videos-gallery-link div > span {
@@ -466,7 +466,7 @@
   justify-self: start;
   color: white;
   font-size: 0.84rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 @media (hover: hover) and (pointer: fine) {

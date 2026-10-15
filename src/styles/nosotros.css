@@ -36,7 +36,7 @@
 .nosotros-hero h1 {
   margin: 0;
   font-size: clamp(2.75rem, 7vw, 5.6rem);
-  font-weight: 900;
+  font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.055em;
 }
@@ -54,7 +54,7 @@
   margin: 2rem 0 0;
   font-family: var(--font-display);
   font-size: clamp(1.25rem, 2.4vw, 1.8rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.25;
 }
 
@@ -125,7 +125,7 @@
 .nosotros-capabilities h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.035em;
 }
 
@@ -273,7 +273,7 @@
   margin: 0;
   color: var(--brand-ink);
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.35;
 }
 

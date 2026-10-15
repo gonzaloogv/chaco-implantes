@@ -20,7 +20,7 @@ export default defineConfig({
       provider: fontProviders.google(),
       name: 'Montserrat',
       cssVariable: '--font-montserrat',
-      weights: [700, 800, 900],
+      weights: [700, 800],
       fallbacks: ['sans-serif'],
     },
   ],

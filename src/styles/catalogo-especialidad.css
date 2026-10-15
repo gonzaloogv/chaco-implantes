@@ -65,7 +65,7 @@
   margin: 0;
   color: var(--brand-blue);
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.11em;
   text-transform: uppercase;
 }
@@ -79,7 +79,7 @@
   max-width: 46rem;
   margin: 0.8rem 0 0;
   font-size: clamp(3.25rem, 7vw, 6rem);
-  font-weight: 900;
+  font-weight: 700;
   line-height: 0.98;
   letter-spacing: -0.04em;
   text-wrap: balance;
@@ -103,7 +103,7 @@
   padding-bottom: 0.35rem;
   color: white;
   font-size: 0.82rem;
-  font-weight: 800;
+  font-weight: 700;
   transition:
     border-color 180ms var(--ease-out),
     color 180ms var(--ease-out);
@@ -196,7 +196,7 @@
   color: var(--brand-blue);
   font-family: var(--font-display);
   font-size: 1.8rem;
-  font-weight: 900;
+  font-weight: 700;
   line-height: 1;
 }
 
@@ -230,7 +230,7 @@
 .catalog-specialty-request__content h2 {
   margin: 0.65rem 0 0;
   font-size: clamp(2.1rem, 4.4vw, 3.65rem);
-  font-weight: 900;
+  font-weight: 700;
   line-height: 1.02;
   letter-spacing: -0.04em;
   text-wrap: balance;
@@ -257,7 +257,7 @@
   background: var(--brand-blue);
   color: white;
   font-size: 0.8rem;
-  font-weight: 800;
+  font-weight: 700;
   transition:
     background-color 200ms var(--ease-out),
     border-color 200ms var(--ease-out),
@@ -324,7 +324,7 @@
 .catalog-specialty-card__body h3 {
   margin: 0.65rem 0 0;
   font-size: clamp(1.3rem, 2.2vw, 1.8rem);
-  font-weight: 850;
+  font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.035em;
   text-wrap: balance;
@@ -398,7 +398,7 @@
   display: block;
   color: #a9d1ff;
   font-size: 0.7rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.11em;
   text-transform: uppercase;
 }

@@ -49,7 +49,7 @@
 .galeria-hero h1 {
   margin: 0;
   font-size: clamp(3rem, 7vw, 5.6rem);
-  font-weight: 900;
+  font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.055em;
 }
@@ -74,7 +74,7 @@
   background: rgba(26, 111, 212, 0.18);
   color: white;
   font-size: 0.8rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .galeria-hero__media {
@@ -119,7 +119,7 @@
 .galeria-hero__media figcaption span {
   font-family: var(--font-display);
   font-size: 1.8rem;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
 }
 
@@ -139,7 +139,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 3.5rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.04em;
 }
@@ -338,7 +338,7 @@
   margin-top: 1rem;
   font-family: var(--font-display);
   font-size: clamp(1.65rem, 3vw, 2.55rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.035em;
 }
@@ -491,7 +491,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .galeria-video-strip div > span {
