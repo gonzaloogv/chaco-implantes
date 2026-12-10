@@ -9,6 +9,7 @@ interface Props {
   description?: string;
   image: string;
   document?: CatalogDocument;
+  productLines?: readonly string[];
   whatsappMessage: string;
 }
 
@@ -18,9 +19,11 @@ const {
   description,
   image,
   document: catalogDocument,
+  productLines = [],
   whatsappMessage,
 } = Astro.props;
 
+const hasProductLines = productLines.length > 0;
 const previewPages =
   catalogDocument?.previewImages.map((thumbnail, index) => ({
     thumbnail,
@@ -263,50 +266,51 @@ const previewPages =
     </div>
   ) : (
     <div
-      class="catalog-specialty-request"
+      class:list={[
+        "catalog-specialty-request",
+        hasProductLines && "catalog-specialty-request--with-lines",
+      ]}
       data-catalog-viewer
       data-catalog-request
     >
-      <figure class="catalog-specialty-request__media">
-        <img
-          src={image}
-          alt={`Sistema de ${title}`}
-          loading="lazy"
-          decoding="async"
-          width="1024"
-          height="768"
-        />
-        <figcaption>
-          <span>{eyebrow}</span>
-          <strong>Información técnica a pedido</strong>
-        </figcaption>
-      </figure>
+      {!hasProductLines && (
+        <figure class="catalog-specialty-request__media">
+          <img
+            src={image}
+            alt={`Sistema de ${title}`}
+            loading="lazy"
+            decoding="async"
+            width="1024"
+            height="768"
+          />
+          <figcaption>
+            <span>{eyebrow}</span>
+            <strong>Información técnica a pedido</strong>
+          </figcaption>
+        </figure>
+      )}
 
       <section
         class="catalog-specialty-request__content"
         aria-labelledby="catalog-request-title"
       >
-        <p class="catalog-specialty-label">Catálogo bajo solicitud</p>
-        <h2 id="catalog-request-title">Solicitá la documentación técnica</h2>
+        <h2 id="catalog-request-title">
+          {hasProductLines ? "Sistemas y componentes" : "Solicitá la documentación técnica"}
+        </h2>
         <p>
-          Te enviamos el material disponible con medidas, componentes y
-          referencias para revisar esta línea con tu equipo.
+          Consultá por medidas, componentes y documentación técnica disponible.
         </p>
 
-        <ul>
-          <li>
-            <Icon name="file-text" class="h-5 w-5" />
-            Catálogo técnico en PDF
-          </li>
-          <li>
-            <Icon name="clipboard-list" class="h-5 w-5" />
-            Detalle de componentes y referencias
-          </li>
-          <li>
-            <Icon name="message-circle" class="h-5 w-5" />
-            Asistencia para coordinar la consulta
-          </li>
-        </ul>
+        {hasProductLines && (
+          <ul data-catalog-product-lines>
+            {productLines.map((line) => (
+              <li>
+                <Icon name="layers" class="h-5 w-5" />
+                {line}
+              </li>
+            ))}
+          </ul>
+        )}
 
         <div class="catalog-specialty-request__actions">
           <a
@@ -314,7 +318,7 @@ const previewPages =
             class="catalog-specialty-button catalog-specialty-button--secondary"
           >
             <Icon name="file-text" class="h-4 w-4" />
-            Solicitar catálogo PDF
+            Solicitar documentación
           </a>
           <a
             href={whatsappLink(whatsappMessage)}

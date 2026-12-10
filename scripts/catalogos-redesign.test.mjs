@@ -233,18 +233,18 @@ test("Catálogos usa una portada editorial propia sin alterar las páginas inter
   assert.doesNotMatch(catalogosSource, /import CatalogCard/);
 });
 
-test("Las nueve categorías se organizan en tres grupos funcionales", () => {
+test("Las seis categorías se organizan en tres grupos funcionales", () => {
   assert.match(
     catalogosSource,
     /slugs:\s*\["cadera",\s*"rodilla",\s*"hombro"\]/,
   );
   assert.match(
     catalogosSource,
-    /slugs:\s*\[[\s\S]*?"columna"[\s\S]*?"maxilofacial"[\s\S]*?"osteosintesis-placas"[\s\S]*?"osteosintesis-tornillos"[\s\S]*?\]/,
+    /slugs:\s*\["columna",\s*"osteosintesis"\]/,
   );
   assert.match(
     catalogosSource,
-    /slugs:\s*\["instrumental-quirurgico",\s*"otros-productos"\]/,
+    /slugs:\s*\["otros-productos"\]/,
   );
   assert.match(catalogosSource, /data-catalog-group={group\.id}/);
   assert.match(catalogosSource, /data-catalog-category/);
@@ -427,11 +427,12 @@ test("La portada de especialidad superpone el acento sin recortar la placa navy"
   );
 });
 
-test("El hero prioriza explorar especialidades y conserva la consulta secundaria", () => {
+test("El hero muestra el índice sin un contador de especialidades", () => {
   assert.match(catalogosSource, /<h1>Catálogos<\/h1>/);
   assert.match(catalogosSource, /href="#catalog-directory"/);
   assert.match(catalogosSource, /wa\.catalogos/);
   assert.match(catalogosSource, /data-catalog-hero-index/);
+  assert.doesNotMatch(catalogosSource, /categories\.length/);
 });
 
 test("La numeración aparece solo en las divisiones principales", () => {
@@ -471,15 +472,11 @@ test("Las tarjetas de fijación equilibran imagen y contenido sin texto de relle
   );
   assert.match(
     siteDataSource,
-    /Sistemas de placas y tornillos de bajo perfil para fijación maxilofacial y planificación por región anatómica\./,
+    /Sistemas de placas y tornillos para traumatología\. Consultá por las opciones en titanio\./,
   );
   assert.match(
     siteDataSource,
-    /Placas anatómicas, bloqueadas y de compresión para traumatología, disponibles para distintas regiones anatómicas\./,
-  );
-  assert.match(
-    siteDataSource,
-    /Tornillos corticales, esponjosos y canulados en distintas medidas para sistemas de fijación y osteosíntesis\./,
+    /productLines:\s*\["Sistema 3\.5", "Sistema 4\.5", "Tornillos individuales"\]/,
   );
 });
 
@@ -496,7 +493,7 @@ test("La composición se adapta a móvil sin alturas rígidas", () => {
   assert.match(catalogosStyles, /prefers-reduced-motion:\s*reduce/);
 });
 
-test("Las nueve especialidades comparten una portada editorial propia", () => {
+test("Las categorías comparten una portada editorial propia", () => {
   assert.match(
     specialtySource,
     /import "\.\.\/\.\.\/styles\/catalogo-especialidad\.css";/,
@@ -536,7 +533,7 @@ test("Las especialidades sin productos ofrecen documentación sin duplicar la po
     specialtySource,
     /<CatalogViewer[\s\S]*?description=/,
   );
-  assert.match(catalogViewerSource, /Solicitar catálogo PDF/);
+  assert.match(catalogViewerSource, /Solicitar documentación/);
   assert.match(catalogViewerSource, /Contactar por WhatsApp/);
 });
 

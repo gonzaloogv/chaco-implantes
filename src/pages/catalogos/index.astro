@@ -21,23 +21,18 @@ const catalogGroups = [
   {
     id: "fixacion",
     number: "02",
-    title: "Fijación y especialidades",
+    title: "Fijación",
     description:
       "Soluciones de osteosíntesis y fijación para distintas regiones anatómicas.",
-    slugs: [
-      "columna",
-      "maxilofacial",
-      "osteosintesis-placas",
-      "osteosintesis-tornillos",
-    ],
+    slugs: ["columna", "osteosintesis"],
   },
   {
     id: "soporte",
     number: "03",
-    title: "Soporte quirúrgico",
+    title: "Complementos",
     description:
-      "Instrumental, cajas e insumos que acompañan cada procedimiento.",
-    slugs: ["instrumental-quirurgico", "otros-productos"],
+      "Insumos y productos complementarios para traumatología.",
+    slugs: ["otros-productos"],
   },
 ] as const;
 
@@ -57,7 +52,7 @@ const hasCatalogPreview = (slug: string) => slug in catalogPreviewImages;
 
 <BaseLayout
   title="Catálogos — Chaco Implantes"
-  description="Catálogos de cadera, rodilla, hombro, columna, maxilofacial, osteosíntesis e instrumental quirúrgico."
+  description="Explorá los catálogos de cadera, rodilla, hombro, columna, osteosíntesis y otros productos traumatológicos."
   canonicalPath="/catalogos"
 >
   <div class="catalogos-page">
@@ -72,7 +67,7 @@ const hasCatalogPreview = (slug: string) => slug in catalogPreviewImages;
           </p>
           <div class="catalogos-hero__actions">
             <a class="catalogos-button catalogos-button--primary" href="#catalog-directory">
-              Explorar especialidades
+              Explorar líneas de productos
               <Icon name="arrow-down" class="h-4 w-4" />
             </a>
             <a
@@ -90,9 +85,8 @@ const hasCatalogPreview = (slug: string) => slug in catalogPreviewImages;
         <nav
           data-catalog-hero-index
           class="catalogos-hero__index"
-          aria-label="Índice de especialidades"
+          aria-label="Índice del catálogo"
         >
-          <p>{categories.length} especialidades</p>
           <ol>
             {categories.map((category) => (
               <li>
@@ -113,7 +107,7 @@ const hasCatalogPreview = (slug: string) => slug in catalogPreviewImages;
         <header class="catalogos-intro">
           <div>
             <p class="catalogos-label">Directorio de productos</p>
-            <h2>Elegí una especialidad</h2>
+            <h2>Elegí una línea de productos</h2>
           </div>
           <p>
             Cada acceso reúne los sistemas, componentes e instrumental
@@ -163,7 +157,7 @@ const hasCatalogPreview = (slug: string) => slug in catalogPreviewImages;
                     <h3>{category.title}</h3>
                     <span>{category.description}</span>
                     <strong>
-                      Ver especialidad
+                      Ver línea
                       <Icon name="arrow-right" class="h-4 w-4" />
                     </strong>
                   </div>

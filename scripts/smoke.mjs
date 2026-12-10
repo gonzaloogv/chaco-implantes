@@ -63,6 +63,8 @@ const pages = [
   ["catalogos/columna/productos/columna-must/index.html", "Columna M.U.S.T."],
   ["catalogos/hombro/index.html", "Hombro"],
   ["catalogos/hombro/productos/hombro-anatomico/index.html", "Hombro anatómico"],
+  ["catalogos/osteosintesis/index.html", "Osteosíntesis"],
+  ["catalogos/otros-productos/index.html", "Otros productos"],
   ["galeria/index.html", "Galería"],
   ["eventos/index.html", "Capacitaciones y novedades"],
   ["nosotros/index.html", "Nosotros"],
@@ -130,8 +132,7 @@ const catalogoColumna = readFileSync(join(dist, "catalogos/columna/index.html"),
 const catalogoColumnaMust = readFileSync(join(dist, "catalogos/columna/productos/columna-must/index.html"), "utf8");
 const catalogoHombro = readFileSync(join(dist, "catalogos/hombro/index.html"), "utf8");
 const catalogoHombroAnatomico = readFileSync(join(dist, "catalogos/hombro/productos/hombro-anatomico/index.html"), "utf8");
-const catalogoPlacas = readFileSync(join(dist, "catalogos/osteosintesis-placas/index.html"), "utf8");
-const catalogoTornillos = readFileSync(join(dist, "catalogos/osteosintesis-tornillos/index.html"), "utf8");
+const catalogoOsteosintesis = readFileSync(join(dist, "catalogos/osteosintesis/index.html"), "utf8");
 const catalogoOtros = readFileSync(join(dist, "catalogos/otros-productos/index.html"), "utf8");
 const galeria = readFileSync(join(dist, "galeria/index.html"), "utf8");
 const eventos = readFileSync(join(dist, "eventos/index.html"), "utf8");
@@ -256,12 +257,30 @@ assert(
 assert(catalogoHombroAnatomico.includes("Descargar ficha técnica"), "Hombro anatómico detail should expose its technical PDF");
 
 for (const [catalog, label] of [
-  [catalogoPlacas, "Osteosynthesis plates"],
-  [catalogoTornillos, "Osteosynthesis screws"],
+  [catalogoOsteosintesis, "Osteosynthesis"],
   [catalogoOtros, "Other trauma products"],
 ]) {
   assert(!catalog.includes("data-catalog-products"), `${label} should not retain obsolete product cards`);
   assert(catalog.includes("data-catalog-request"), `${label} should offer documentation by request`);
+}
+for (const line of ["Sistema 3.5", "Sistema 4.5", "Tornillos individuales", "titanio"]) {
+  assert(catalogoOsteosintesis.includes(line), "Osteosynthesis should show " + line);
+}
+assert(catalogoOsteosintesis.includes("data-catalog-product-lines"), "Osteosynthesis should list its product lines");
+assert(!catalogoOsteosintesis.includes("Sistema 2.7"), "Osteosynthesis should omit the unconfirmed system");
+const sitemap = readFileSync(join(dist, "sitemap.xml"), "utf8");
+assert(sitemap.includes("/catalogos/osteosintesis</loc>"), "Sitemap should include the consolidated catalog");
+for (const slug of ["maxilofacial", "instrumental-quirurgico", "osteosintesis-placas", "osteosintesis-tornillos"]) {
+  for (const page of [home, catalogos, nosotros, sitemap]) {
+    assert(!page.includes("/catalogos/" + slug), "Public navigation should omit " + slug);
+  }
+}
+for (const slug of ["maxilofacial", "instrumental-quirurgico"]) {
+  assert(!existsSync(join(dist, "catalogos", slug, "index.html")), "Build should omit " + slug);
+}
+for (const slug of ["osteosintesis-placas", "osteosintesis-tornillos"]) {
+  const redirect = readFileSync(join(dist, "catalogos", slug, "index.html"), "utf8");
+  assert(/http-equiv=["']?refresh\b/i.test(redirect) && redirect.includes("/catalogos/osteosintesis"), "Old links should lead to Osteosynthesis");
 }
 assertInOrder(home, [
   'data-home-section="hero"',
@@ -337,6 +356,7 @@ assert(
 );
 assert(home.includes("NextAR"), "Hero carousel should describe the NextAR differentiator");
 assert(home.includes("AMIS"), "Hero carousel should describe the AMIS differentiator");
+assert(home.includes("Abordaje mínimamente invasivo de cadera por vía anterior"), "Hero carousel should use the approved AMIS title");
 assert(home.includes("Calidad que se siente. Confianza que se nota."), "Home should integrate the client slogan");
 assert(home.includes("Coordinación para cirugías programadas"), "Home should include the professional support pillars");
 assert(!home.includes("Tecnolog\u00c3\u00ada Medacta"), "NextAR hero copy should not mention Medacta");
@@ -347,7 +367,9 @@ assert(home.includes("/catalogos/previews/VERSAFITCUP_2.webp"), "Home catalog ca
 assert((home.match(/data-catalog-image-card/g) ?? []).length >= 6, "Home should render image-backed catalog cards");
 assert(home.includes("line-card__link"), "Featured catalog card should render a text-style CTA link");
 assert(!home.includes("catalog-card-cta"), "Catalog cards should not render the catalog action as a button");
-assert((catalogos.match(/data-catalog-category/g) ?? []).length === 9, "Catalog page should render every category as an image-backed card");
+assert((catalogos.match(/data-catalog-category/g) ?? []).length === 6, "Catalog page should render the six active categories");
+assert(!/\b\d+\s+especialidades\b/i.test(catalogos), "Catalog page should omit the specialty counter");
+assert(!/maxilofacial/i.test(home + catalogos + nosotros), "Maxillofacial should stay hidden");
 assert(catalogos.includes("page-hero-dark"), "Catalog page should use the dark premium page hero");
 assert(catalogos.includes("/catalogos/previews/VERSAFITCUP_2.webp"), "Catalog page should use the supplied local catalog previews");
 assert(catalogos.includes("¿Necesitás una línea o medida específica?"), "Catalog page should include the institutional request CTA");
@@ -423,7 +445,6 @@ assert(
     source.includes("@keyframes whatsapp-halo"),
   "Floating WhatsApp should use the recognizable brand mark with a breathing halo",
 );
-assert((catalogos.match(/data-catalog-category/g) ?? []).length === 9, "Catalog page should keep every catalog card directly clickable");
 assert(
   galeria.includes("Ver videos") === hasSyncedVideos,
   "Gallery should promote videos only when synchronized videos exist",

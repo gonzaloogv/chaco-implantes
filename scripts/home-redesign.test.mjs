@@ -104,9 +104,9 @@ test("curates complete catalog previews with the image above the card copy", () 
       "cadera",
       "rodilla",
       "hombro",
-      "maxilofacial",
       "columna",
-      "osteosintesis-tornillos",
+      "osteosintesis",
+      "otros-productos",
     ],
   );
 
@@ -127,22 +127,12 @@ test("curates complete catalog previews with the image above the card copy", () 
     /\.home-page \[data-catalog-image-card\]\s*\{[^}]*grid-template-rows:\s*minmax\(0,\s*1fr\)\s+auto/s,
   );
   assert.doesNotMatch(catalogCardSource, /line-clamp/);
+  assert.match(siteSource, /osteosintesis: "\/catalogos\/previews\/osteosintesis-placas\.png"/);
   // La grilla no debe alcanzar a las cards de galería y videos (comparten .catalog-image-card)
   assert.doesNotMatch(
     homeCss,
     /\.home-page \.catalog-image-card\s*\{[^}]*display:\s*grid/s,
   );
-
-  for (const previewPath of [
-    "/catalogos/previews/osteosintesis-maxilofacial.png",
-    "/catalogos/previews/osteosintesis-placas.png",
-    "/catalogos/previews/osteosintesis-tornillos.png",
-  ]) {
-    assert.ok(
-      siteSource.includes(previewPath),
-      `missing transparent catalog preview: ${previewPath}`,
-    );
-  }
 });
 
 test("preserves the verified content and shared behavior boundaries", () => {

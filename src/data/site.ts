@@ -32,15 +32,11 @@ export const catalogPreviewImages = {
   rodilla: "/catalogos/previews/GMK_PRIMARY_PS_2.webp",
   hombro: "/catalogos/previews/PROTESIS_REVERSA_2.webp",
   columna: "/catalogos/previews/MUST_2.webp",
-  maxilofacial: "/catalogos/previews/osteosintesis-maxilofacial.png",
-  "osteosintesis-placas": "/catalogos/previews/osteosintesis-placas.png",
-  "osteosintesis-tornillos":
-    "/catalogos/previews/osteosintesis-tornillos.png",
+  osteosintesis: "/catalogos/previews/osteosintesis-placas.png",
 } as const;
 
 export const categoryImages = {
   ...catalogPreviewImages,
-  "instrumental-quirurgico": `${CLOUDINARY_BASE}/${CATEGORY_TRANSFORM}/v1784637756/cat-instrumental-quirurgico_se6ozy.jpg`,
   "otros-productos": `${CLOUDINARY_BASE}/${CATEGORY_TRANSFORM}/v1784637759/cat-otros-productos_pbymtq.jpg`,
 } as const;
 
@@ -148,7 +144,7 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     eyebrow: "Cadera · AMIS",
-    title: "Sistemas para abordajes modernos de cadera",
+    title: "Abordaje mínimamente invasivo de cadera por vía anterior",
     text: "Acompañamos procedimientos de cadera con productos, instrumental y coordinación comercial para equipos que requieren precisión y disponibilidad.",
     ctaLabel: "Ver línea de cadera",
     href: "/catalogos/cadera",
@@ -216,6 +212,7 @@ export type Category = {
   type: string;
   tag: string;
   description: string;
+  productLines?: readonly string[];
   icon: "bone" | "layers" | "shield-check" | "wrench" | "package-check";
 };
 
@@ -255,44 +252,19 @@ export const categories: Category[] = [
     icon: "layers",
   },
   {
-    slug: "maxilofacial",
-    title: "Maxilofacial",
-    type: "Osteosíntesis",
-    tag: "Osteosíntesis",
+    slug: "osteosintesis",
+    title: "Osteosíntesis",
+    type: "Placas y tornillos",
+    tag: "Fijación",
     description:
-      "Sistemas de placas y tornillos de bajo perfil para fijación maxilofacial y planificación por región anatómica.",
+      "Sistemas de placas y tornillos para traumatología. Consultá por las opciones en titanio.",
+    productLines: ["Sistema 3.5", "Sistema 4.5", "Tornillos individuales"],
     icon: "shield-check",
-  },
-  {
-    slug: "osteosintesis-placas",
-    title: "Osteosíntesis: placas",
-    type: "Osteosíntesis",
-    tag: "Osteosíntesis",
-    description:
-      "Placas anatómicas, bloqueadas y de compresión para traumatología, disponibles para distintas regiones anatómicas.",
-    icon: "shield-check",
-  },
-  {
-    slug: "osteosintesis-tornillos",
-    title: "Osteosíntesis: tornillos",
-    type: "Osteosíntesis",
-    tag: "Osteosíntesis",
-    description:
-      "Tornillos corticales, esponjosos y canulados en distintas medidas para sistemas de fijación y osteosíntesis.",
-    icon: "shield-check",
-  },
-  {
-    slug: "instrumental-quirurgico",
-    title: "Instrumental quirúrgico",
-    type: "Instrumental",
-    tag: "Instrumental",
-    description: "Cajas e instrumental específico por sistema y procedimiento.",
-    icon: "wrench",
   },
   {
     slug: "otros-productos",
-    title: "Otros productos traumatológicos",
-    type: "Productos varios",
+    title: "Otros productos",
+    type: "Productos complementarios",
     tag: "Insumos",
     description: "Insumos, descartables y productos complementarios.",
     icon: "package-check",
@@ -539,9 +511,9 @@ export const featuredCatalogSlugs = [
   "cadera",
   "rodilla",
   "hombro",
-  "maxilofacial",
   "columna",
-  "osteosintesis-tornillos",
+  "osteosintesis",
+  "otros-productos",
 ] as const;
 
 export const featuredCategories = featuredCatalogSlugs

@@ -358,6 +358,10 @@
   box-shadow: 0 2rem 5rem -3.5rem rgba(16, 41, 76, 0.6);
 }
 
+.catalog-specialty-request.catalog-specialty-request--with-lines {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .catalog-specialty-request__media {
   position: relative;
   min-height: clamp(24rem, 43vw, 35rem);

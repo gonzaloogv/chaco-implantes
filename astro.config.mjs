@@ -7,6 +7,10 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://chacoimplantes.com.ar',
   compressHTML: true,
+  redirects: {
+    '/catalogos/osteosintesis-placas': '/catalogos/osteosintesis',
+    '/catalogos/osteosintesis-tornillos': '/catalogos/osteosintesis',
+  },
   // Fuentes descargadas en el build y servidas desde el propio sitio (sin Google Fonts en runtime)
   fonts: [
     {

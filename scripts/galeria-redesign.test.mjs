@@ -68,14 +68,14 @@ test("El hero usa la nueva foto del congreso con transformación optimizada", ()
   );
 });
 
-test("Galería no repite las seis imágenes de categorías de producto", () => {
+test("Galería no repite las imágenes de categorías de producto", () => {
   for (const categoryImage of [
     "categoryImages.cadera",
     "categoryImages.rodilla",
+    "categoryImages.hombro",
     "categoryImages.columna",
-    "categoryImages.maxilofacial",
-    'categoryImages["osteosintesis-placas"]',
-    'categoryImages["osteosintesis-tornillos"]',
+    "categoryImages.osteosintesis",
+    'categoryImages["otros-productos"]',
   ]) {
     assert.ok(
       !siteSource.includes(`image: ${categoryImage}, alt:`),

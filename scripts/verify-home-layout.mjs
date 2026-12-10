@@ -109,6 +109,21 @@ try {
     const productCount = await page.locator("[data-catalog-card]").count();
     assert.equal(productCount, 6, `${testCase.name}: six product categories`);
 
+    await page.locator("[data-hero-dot]").nth(1).evaluate((button) => button.click());
+    const amisSlide = page.locator('[data-hero-slide][data-active="true"]');
+    const amisTitle = await amisSlide.locator("h2").textContent();
+    assert.equal(
+      amisTitle.trim(),
+      "Abordaje mínimamente invasivo de cadera por vía anterior",
+      `${testCase.name}: AMIS slide uses the approved title`,
+    );
+    const lastHeroAction = await amisSlide.locator("a").last().boundingBox();
+    const heroControls = await page.locator(".hero-dot-controls").boundingBox();
+    assert.ok(
+      lastHeroAction && heroControls && lastHeroAction.y + lastHeroAction.height < heroControls.y,
+      `${testCase.name}: AMIS slide actions clear the carousel controls`,
+    );
+
     const supplierCount = await page
       .locator("[data-home-supplier-mark]")
       .count();

@@ -36,16 +36,16 @@ const [featuredCategory, ...secondaryCategories] = featuredCategories;
     ))}
     <div aria-hidden="true" class="home-hero-overlay"></div>
 
-    <div class="relative z-10 mx-auto flex w-full max-w-7xl items-center px-4 pb-12 pt-32 sm:px-6 lg:px-8 lg:pb-20 lg:pt-36">
+    <div class="relative z-10 mx-auto flex w-full max-w-7xl items-center px-4 pb-20 pt-32 sm:px-6 lg:px-8 lg:pb-24 lg:pt-36">
       <div class="w-full max-w-3xl">
-        <div class="relative min-h-[35rem] sm:min-h-[34rem] lg:min-h-[36rem]">
+        <div class="grid min-h-[35rem] sm:min-h-[34rem] lg:min-h-[36rem]">
           {heroSlides.map((slide, index) => (
             <article
               data-hero-slide
               data-active={index === 0 ? "true" : "false"}
               aria-hidden={index === 0 ? "false" : "true"}
               class:list={[
-                "hero-slide absolute inset-0 flex flex-col justify-center transition-[opacity,transform] duration-300 ease-out",
+                "hero-slide col-start-1 row-start-1 flex flex-col justify-center transition-[opacity,transform] duration-300 ease-out",
                 index !== 0 && "pointer-events-none",
               ]}
             >
