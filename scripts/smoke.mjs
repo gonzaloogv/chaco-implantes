@@ -322,7 +322,6 @@ for (const optimizedHomeImage of [
 }
 for (const optimizedSupplierLogo of [
   "f_auto,q_auto,c_limit,w_600/v1785295619/BONSS_hbor6w.png",
-  "f_auto,q_auto,c_limit,w_600/v1785295629/RosMedical_nomflr.png",
   "f_auto,q_auto,c_limit,w_600/v1785295625/Medacta_international_fxxqfm.png",
 ]) {
   assert(
@@ -346,7 +345,7 @@ assert(home.includes("Productos para traumatología"), "Home should clarify the 
 assert(!home.includes("Al servicio de la salud"), "Home should not render the old health-service tagline");
 assert(home.includes("/catalogos/previews/VERSAFITCUP_2.webp"), "Home catalog cards should use the supplied local catalog previews");
 assert((home.match(/data-catalog-image-card/g) ?? []).length >= 6, "Home should render image-backed catalog cards");
-assert(home.includes("catalog-card-link"), "Catalog cards should render a text-style CTA link");
+assert(home.includes("line-card__link"), "Featured catalog card should render a text-style CTA link");
 assert(!home.includes("catalog-card-cta"), "Catalog cards should not render the catalog action as a button");
 assert((catalogos.match(/data-catalog-category/g) ?? []).length === 9, "Catalog page should render every category as an image-backed card");
 assert(catalogos.includes("page-hero-dark"), "Catalog page should use the dark premium page hero");
@@ -362,11 +361,13 @@ assert(
 );
 assert(home.includes("MEDACTA"), "Brands section should mention Medacta");
 assert(home.includes("BONSS"), "Brands section should mention BONSS");
+assert(home.includes("Distribuidores oficiales"), "Home should label the official distributors section");
+assert(!home.includes("Marcas destacadas"), "Home should drop the previous distributors heading");
 assert(!home.includes("Implantes Villalba"), "Brands section should keep Implantes Villalba hidden");
 assert(home.includes('href="https://www.medacta.com/"'), "Medacta brand card should link to the official site");
 assert(home.includes('href="https://es.bonss.com.cn/"'), "BONSS brand card should link to the official site");
 assert(!home.includes('href="https://implantesvillalba.com.ar/"'), "Villalba brand card should remain hidden");
-assert(home.includes('href="https://ros-medical.com/"'), "RosMedical brand card should link to the official site");
+assert(!/rosmedical|ros-medical\.com/i.test(home), "Home should omit RosMedical");
 assert(!home.includes("data-institution-card"), "Institutional CTA should be fused into the commercial band");
 assert(home.includes("Consultas comerciales e institucionales"), "Commercial band should cover commercial and institutional contact");
 assert(!home.includes("Próximamente publicaremos"), "Home should not carry the aging upcoming-events notice");
@@ -772,7 +773,6 @@ assert(/\[data-gallery-grid\]\[data-filtering="true"\]\s*\.gallery-card:not\(\.h
 assert(/\.catalog-image-card:hover img[\s\S]*transform:\s*scale\(1\.05\)/.test(globalCss), "Image catalog cards should zoom their photography subtly on hover");
 assert(/\.catalog-image-card:focus-visible[\s\S]*border-color/.test(globalCss), "Catalog image cards should have a clear focus motion state");
 assert(/\.catalog-product-card:focus-within[\s\S]*border-color/.test(globalCss), "Catalog product cards should have a clear focus-within motion state");
-assert(/\.catalog-card-link\s*{[\s\S]*color:\s*var\(--primary-foreground\)/.test(globalCss), "Catalog card links should render as white text over image cards");
 assert(/\.contact-field\s*{[\s\S]*background-color:\s*var\(--popover\)/.test(globalCss), "Contact fields should use a white background");
 assert(/\.contact-field\s*{[\s\S]*border-color:\s*color-mix\(in srgb, var\(--brand\) 48%, white\)/.test(globalCss), "Contact fields should use a soft brand border");
 assert(/\.contact-field::placeholder\s*{[\s\S]*color:\s*var\(--deep\)/.test(globalCss), "Contact field placeholders should render dark blue");

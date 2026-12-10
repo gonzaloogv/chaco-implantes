@@ -39,7 +39,7 @@
   margin: 0 0 1rem;
   color: var(--catalog-electric);
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -52,7 +52,7 @@
   max-width: 47rem;
   margin: 0;
   font-size: clamp(3rem, 6vw, 5.4rem);
-  font-weight: 900;
+  font-weight: 700;
   line-height: 0.98;
   letter-spacing: -0.055em;
   text-wrap: balance;
@@ -83,7 +83,7 @@
   border-radius: 0.5rem;
   padding: 0.78rem 1.05rem;
   font-size: 0.82rem;
-  font-weight: 800;
+  font-weight: 700;
   transition:
     transform 200ms var(--ease-out),
     background-color 200ms var(--ease-out),
@@ -111,7 +111,7 @@
   margin: 0 0 1rem;
   color: #d9eaff;
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.11em;
   text-transform: uppercase;
 }
@@ -155,7 +155,7 @@
   max-width: 44rem;
   margin: 0;
   font-size: clamp(2.4rem, 5vw, 4.4rem);
-  font-weight: 900;
+  font-weight: 700;
   line-height: 1;
   letter-spacing: -0.05em;
 }
@@ -185,7 +185,7 @@
   color: var(--catalog-electric);
   font-family: var(--font-display);
   font-size: clamp(1.2rem, 2vw, 1.55rem);
-  font-weight: 900;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
@@ -193,7 +193,7 @@
 .catalogos-group__header h2 {
   margin: 0;
   font-size: clamp(1.75rem, 3vw, 2.7rem);
-  font-weight: 850;
+  font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.035em;
 }
@@ -258,10 +258,10 @@
   background:
     radial-gradient(
       circle at 82% 26%,
-      rgba(26, 111, 212, 0.36),
-      transparent 44%
+      rgba(26, 111, 212, 0.08),
+      transparent 52%
     ),
-    linear-gradient(145deg, #0c284c 0%, #143c69 56%, #0b223f 100%);
+    linear-gradient(155deg, #f8fbff 0%, #e8f2fc 100%);
 }
 
 .catalogos-group--fixacion .catalogos-card {
@@ -294,7 +294,7 @@
   padding: clamp(1.75rem, 2.5vw, 2.5rem);
   object-fit: contain;
   object-position: center;
-  filter: drop-shadow(0 1.25rem 1.2rem rgba(1, 15, 37, 0.38));
+  filter: drop-shadow(0 1.1rem 1.1rem rgba(16, 41, 76, 0.2));
 }
 
 .catalogos-card__body {
@@ -308,7 +308,7 @@
   margin: 0;
   color: var(--catalog-electric);
   font-size: 0.68rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -316,7 +316,7 @@
 .catalogos-card__body h3 {
   margin: 0.65rem 0 0;
   font-size: clamp(1.35rem, 2.4vw, 2rem);
-  font-weight: 850;
+  font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.035em;
   text-wrap: balance;
@@ -363,7 +363,7 @@
   max-width: 47rem;
   margin: 0;
   font-size: clamp(2rem, 4vw, 3.6rem);
-  font-weight: 900;
+  font-weight: 700;
   line-height: 1;
   letter-spacing: -0.045em;
   text-wrap: balance;

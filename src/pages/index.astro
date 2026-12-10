@@ -53,7 +53,7 @@ const [featuredCategory, ...secondaryCategories] = featuredCategories;
                 <span class="h-2 w-2 rounded-full bg-primary shadow-[0_0_10px_rgba(74,144,196,0.9)]"></span>
                 {slide.eyebrow}
               </span>
-              <h2 class="home-hero-title mt-5 font-display text-4xl font-black leading-[1.02] text-white sm:text-5xl lg:text-7xl">
+              <h2 class="home-hero-title mt-5 font-display font-bold leading-[1.04] text-white">
                 {slide.title}
               </h2>
               <p class="home-hero-copy mt-5 max-w-2xl text-base leading-relaxed text-brand sm:text-xl">{slide.text}</p>
@@ -157,7 +157,7 @@ const [featuredCategory, ...secondaryCategories] = featuredCategories;
             <span class="h-px w-6 bg-brand"></span>
             Catálogo por especialidad
           </span>
-          <h2 class="mt-3 font-display text-2xl font-extrabold text-deep sm:text-4xl">Líneas de productos</h2>
+          <h2 class="mt-3 font-display text-2xl font-bold text-deep sm:text-4xl">Líneas de productos</h2>
           <p class="mt-2 max-w-2xl text-muted-foreground">Prótesis, implantes e instrumental organizados por especialidad.</p>
         </div>
         <a href="/catalogos" class="link-primary-soft inline-flex items-center gap-1.5 text-sm font-semibold">
@@ -221,7 +221,7 @@ const [featuredCategory, ...secondaryCategories] = featuredCategories;
     >
       <div class="home-section-header">
         <span class="home-eyebrow home-supplier-eyebrow">Proveedores y sistemas</span>
-        <h2 class="mt-3 font-display text-2xl font-extrabold sm:text-3xl">Marcas destacadas</h2>
+        <h2 class="mt-3 font-display text-2xl font-bold sm:text-3xl">Distribuidores oficiales</h2>
         <p class="mt-3 max-w-xl text-sm leading-relaxed sm:text-base">
           Combinamos sistemas internacionales, líneas exclusivas y productos nacionales para dar respuesta comercial, disponibilidad e instrumental según cada caso.
         </p>
@@ -234,7 +234,10 @@ const [featuredCategory, ...secondaryCategories] = featuredCategories;
             href={item.href}
             target="_blank"
             rel="noopener noreferrer"
-            class="home-supplier-mark"
+            class:list={[
+              "home-supplier-mark",
+              supplierSystems.length > 2 && item.featured && "home-supplier-mark--featured",
+            ]}
             aria-label={`Visitar sitio de ${item.name}`}
           >
             <div data-home-supplier-logo class="home-supplier-mark__logo">
@@ -245,19 +248,17 @@ const [featuredCategory, ...secondaryCategories] = featuredCategories;
                 height={item.logoHeight}
                 loading="lazy"
                 decoding="async"
-                class:list={["supplier-logo", item.logoClass]}
+                class="supplier-logo"
+                style={`--logo-aspect: ${(item.logoWidth / item.logoHeight).toFixed(3)}`}
               />
             </div>
-            <div class="home-supplier-mark__footer">
-              <span class="home-supplier-mark__name">{item.name}</span>
-              <span
-                data-home-supplier-link-cue
-                class="home-supplier-mark__arrow"
-                aria-hidden="true"
-              >
-                <Icon name="arrow-right" class="h-3.5 w-3.5" />
-              </span>
-            </div>
+            <span
+              data-home-supplier-link-cue
+              class="home-supplier-mark__arrow"
+              aria-hidden="true"
+            >
+              <Icon name="arrow-right" class="h-3.5 w-3.5" />
+            </span>
           </a>
         ))}
         <a
@@ -276,7 +277,7 @@ const [featuredCategory, ...secondaryCategories] = featuredCategories;
   <section data-home-section="congresses" class="home-editorial-section home-event-section">
     <div class="home-editorial-inner">
       <div class="home-section-header">
-        <h2 class="font-display text-2xl font-extrabold text-deep sm:text-3xl">Presencia activa y formación profesional</h2>
+        <h2 class="font-display text-2xl font-bold text-deep sm:text-3xl">Presencia activa y formación profesional</h2>
       </div>
 
       <article data-home-event-story class="home-event-story">
@@ -322,7 +323,7 @@ const [featuredCategory, ...secondaryCategories] = featuredCategories;
   <section data-home-section="multimedia" class="home-editorial-section home-media-section">
     <div class="home-editorial-inner">
       <div class="home-section-header">
-        <h2 class="font-display text-2xl font-extrabold sm:text-3xl">
+        <h2 class="font-display text-2xl font-bold sm:text-3xl">
           {videos.length > 0
             ? "Productos, instrumental y quirófano, en imágenes y video"
             : "Productos, instrumental y quirófano, en imágenes"}
