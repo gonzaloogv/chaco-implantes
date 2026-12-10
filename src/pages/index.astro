@@ -221,7 +221,7 @@ const [featuredCategory, ...secondaryCategories] = featuredCategories;
     >
       <div class="home-section-header">
         <span class="home-eyebrow home-supplier-eyebrow">Proveedores y sistemas</span>
-        <h2 class="mt-3 font-display text-2xl font-bold sm:text-3xl">Marcas destacadas</h2>
+        <h2 class="mt-3 font-display text-2xl font-bold sm:text-3xl">Distribuidores oficiales</h2>
         <p class="mt-3 max-w-xl text-sm leading-relaxed sm:text-base">
           Combinamos sistemas internacionales, líneas exclusivas y productos nacionales para dar respuesta comercial, disponibilidad e instrumental según cada caso.
         </p>
@@ -234,7 +234,10 @@ const [featuredCategory, ...secondaryCategories] = featuredCategories;
             href={item.href}
             target="_blank"
             rel="noopener noreferrer"
-            class:list={["home-supplier-mark", item.featured && "home-supplier-mark--featured"]}
+            class:list={[
+              "home-supplier-mark",
+              supplierSystems.length > 2 && item.featured && "home-supplier-mark--featured",
+            ]}
             aria-label={`Visitar sitio de ${item.name}`}
           >
             <div data-home-supplier-logo class="home-supplier-mark__logo">

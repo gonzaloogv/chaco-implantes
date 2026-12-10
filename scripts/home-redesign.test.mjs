@@ -194,7 +194,6 @@ test("uses the approved optimized supplier logos", () => {
   );
   for (const logo of [
     "${SUPPLIER_LOGO_TRANSFORM}/v1785295619/BONSS_hbor6w.png",
-    "${SUPPLIER_LOGO_TRANSFORM}/v1785295629/RosMedical_nomflr.png",
     "${SUPPLIER_LOGO_TRANSFORM}/v1785295625/Medacta_international_fxxqfm.png",
   ]) {
     assert.ok(siteSource.includes(logo), `missing optimized supplier logo: ${logo}`);
@@ -244,7 +243,7 @@ test("keeps trust labels and support steps inside narrow mobile gutters", () => 
   );
 });
 
-test("rebalances support, suppliers, and final CTA with the electric brand color", () => {
+test("keeps the support and supplier sections light with an electric final CTA", () => {
   for (const description of [
     "Relevamos el procedimiento, el sistema requerido y las necesidades del equipo médico.",
     "Confirmamos stock, medidas e instrumental antes de coordinar la entrega.",
@@ -272,7 +271,7 @@ test("rebalances support, suppliers, and final CTA with the electric brand color
   );
   assert.match(
     homeCss,
-    /\.home-suppliers-section\s*\{[^}]*background:\s*var\(--brand-blue\)/s,
+    /\.home-suppliers-section\s*\{[^}]*background:\s*#fff[^}]*color:\s*var\(--brand-ink\)/s,
   );
   assert.match(
     homeCss,
@@ -285,19 +284,15 @@ test("rebalances support, suppliers, and final CTA with the electric brand color
   );
   assert.match(
     homeCss,
-    /\.home-suppliers-section \.home-section-header p\s*\{[^}]*color:\s*#f3f8ff/s,
-  );
-  assert.match(
-    homeCss,
     /\.home-support-step:hover\s*>\s*span\s*\{[^}]*background:\s*var\(--brand-blue\)[^}]*color:\s*#fff/s,
   );
   assert.match(
     homeCss,
-    /\.home-supplier-mark:hover\s*\{[^}]*background:\s*#eff5fa[^}]*color:\s*var\(--brand-ink\)/s,
+    /\.home-supplier-mark:hover\s*\{[^}]*background:\s*#fff/s,
   );
 });
 
-test("presents supplier brands as crystal cards with optically balanced logos", () => {
+test("presents distributors on light cards with optically balanced logos", () => {
   assert.match(
     indexSource,
     /data-home-supplier-logo[^>]*class="home-supplier-mark__logo"/,
@@ -312,7 +307,7 @@ test("presents supplier brands as crystal cards with optically balanced logos", 
   );
   assert.match(
     homeCss,
-    /\.home-supplier-mark\s*\{[^}]*border:\s*1px solid rgba\([^)]*\)[^}]*border-radius:\s*var\(--home-radius\)[^}]*background:\s*linear-gradient\([^}]*box-shadow:[^}]*inset/s,
+    /\.home-supplier-mark\s*\{[^}]*border:\s*1px solid var\(--brand-border\)[^}]*border-radius:\s*var\(--home-radius\)[^}]*background:\s*#f8fafc/s,
   );
   assert.match(
     homeCss,
@@ -330,9 +325,9 @@ test("presents supplier brands as crystal cards with optically balanced logos", 
   assert.doesNotMatch(homeCss, /\.supplier-logo-(wide|mark|tall|ross)/);
 });
 
-test("gives Medacta a featured full-width supplier card", () => {
+test("preserves the featured distributor card for larger groups", () => {
   assert.match(siteSource, /name: "MEDACTA",[\s\S]*?featured: true,/);
-  assert.match(indexSource, /item\.featured && "home-supplier-mark--featured"/);
+  assert.match(indexSource, /supplierSystems\.length > 2 && item\.featured && "home-supplier-mark--featured"/);
   assert.match(
     homeCss,
     /\.home-supplier-mark--featured\s*\{[^}]*grid-column:\s*1\s*\/\s*-1/s,
@@ -380,7 +375,7 @@ test("defines the editorial layout without legacy symmetry rules", () => {
   );
   assert.match(
     homeCss,
-    /\.home-supplier-more,\s*\.home-supplier-more span,\s*\.home-supplier-more svg\s*\{[^}]*color:\s*#fff/s,
+    /\.home-supplier-more,\s*\.home-supplier-more span,\s*\.home-supplier-more svg\s*\{[^}]*color:\s*var\(--brand-blue-strong\)/s,
   );
 });
 

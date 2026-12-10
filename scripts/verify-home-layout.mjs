@@ -112,7 +112,7 @@ try {
     const supplierCount = await page
       .locator("[data-home-supplier-mark]")
       .count();
-    assert.equal(supplierCount, 3, `${testCase.name}: three supplier marks`);
+    assert.equal(supplierCount, 2, `${testCase.name}: two official distributor marks`);
 
     const supportStepCount = await page
       .locator("[data-home-support-step]")

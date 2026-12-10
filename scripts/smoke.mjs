@@ -322,7 +322,6 @@ for (const optimizedHomeImage of [
 }
 for (const optimizedSupplierLogo of [
   "f_auto,q_auto,c_limit,w_600/v1785295619/BONSS_hbor6w.png",
-  "f_auto,q_auto,c_limit,w_600/v1785295629/RosMedical_nomflr.png",
   "f_auto,q_auto,c_limit,w_600/v1785295625/Medacta_international_fxxqfm.png",
 ]) {
   assert(
@@ -362,11 +361,13 @@ assert(
 );
 assert(home.includes("MEDACTA"), "Brands section should mention Medacta");
 assert(home.includes("BONSS"), "Brands section should mention BONSS");
+assert(home.includes("Distribuidores oficiales"), "Home should label the official distributors section");
+assert(!home.includes("Marcas destacadas"), "Home should drop the previous distributors heading");
 assert(!home.includes("Implantes Villalba"), "Brands section should keep Implantes Villalba hidden");
 assert(home.includes('href="https://www.medacta.com/"'), "Medacta brand card should link to the official site");
 assert(home.includes('href="https://es.bonss.com.cn/"'), "BONSS brand card should link to the official site");
 assert(!home.includes('href="https://implantesvillalba.com.ar/"'), "Villalba brand card should remain hidden");
-assert(home.includes('href="https://ros-medical.com/"'), "RosMedical brand card should link to the official site");
+assert(!/rosmedical|ros-medical\.com/i.test(home), "Home should omit RosMedical");
 assert(!home.includes("data-institution-card"), "Institutional CTA should be fused into the commercial band");
 assert(home.includes("Consultas comerciales e institucionales"), "Commercial band should cover commercial and institutional contact");
 assert(!home.includes("Próximamente publicaremos"), "Home should not carry the aging upcoming-events notice");

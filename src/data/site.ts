@@ -208,14 +208,6 @@ export const supplierSystems: SupplierSystem[] = [
     logoHeight: 262,
   },
   */
-  {
-    name: "RosMedical",
-    href: "https://ros-medical.com/",
-    logo: `${CLOUDINARY_BASE}/${SUPPLIER_LOGO_TRANSFORM}/v1785295629/RosMedical_nomflr.png`,
-    logoAlt: "Logo de RosMedical",
-    logoWidth: 527,
-    logoHeight: 123,
-  },
 ] as const;
 
 export type Category = {

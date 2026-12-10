@@ -369,7 +369,7 @@ test("El tratamiento aprobado diferencia portadas editoriales y productos técni
   assert.match(specialtySource, /catalog-specialty-hero__visual--preview/);
   assert.match(
     catalogosStyles,
-    /\.catalogos-card--preview \.catalogos-card__media\s*{[\s\S]*?radial-gradient\([\s\S]*?#0c284c[\s\S]*?#0b223f/,
+    /\.catalogos-card--preview \.catalogos-card__media\s*\{[^}]*linear-gradient\([^}]*#f8fbff[^}]*#e8f2fc/,
   );
   assert.match(
     catalogosStyles,
